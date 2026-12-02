@@ -64,7 +64,7 @@ Evaluate from the end user's perspective (`[YOUR_USERS]`).
 
 **Tone:** Frame product feedback as questions: "What happens if a user does X?" invites dialogue better than "You forgot X."
 
-**Backend-only PRs:** this section still applies. Some of the worst bugs I've shipped came from diffs with no frontend files at all — a timezone bug that silently skipped a day's sends, and an auth change that could move a live session to the wrong tenant. The questions change, not the section:
+**Backend-only PRs:** this section still applies. Some of the worst bugs I've shipped came from diffs with no frontend files at all — a timezone bug that silently skipped a day's sends, and an auth change that could have put a user in the wrong account. The questions change, not the section:
 - What does a customer see when this fails, and who finds out — them, support, or nobody?
 - Does this change what an existing customer can already do today?
 - What happens to someone mid-flow while this deploys?
