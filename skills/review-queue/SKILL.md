@@ -17,6 +17,7 @@ Arguments: `$ARGUMENTS` (empty = everything requesting your review; otherwise on
 - Nothing posts without the human naming the sign-off (`APPROVE` / `REQUEST_CHANGES` / `COMMENT`) for that PR in this conversation. Recommend one per PR using the review skill's rule.
 - Read-only until then: no posting, no pushing, no checking out branches in a working clone someone is using. Read files at a commit with `git show <sha>:<path>`. Never read `.env` files, keys or secrets.
 - Use your strongest model for every reviewer and checker, including on small PRs. A cheap reviewer's wrong finding costs the author more than the tokens saved.
+- If `~/.claude/builder-kit/profile.md` exists, read it first: it holds the repos that travel together, your login, and how merging works here.
 - If you keep notes between sessions, read what they say about each PR first, and treat it as a lead, not a fact.
 
 ## 1. Scan

@@ -13,11 +13,11 @@ Written for the case where the reviewer is **not** the strongest engineer in the
 
 ## Adapt this before you use it
 
-This file ships with placeholders. Fill them in once, in your own copy:
+This file ships with placeholders. The easy way to fill them is to run [`day-one`](../day-one/SKILL.md) once: it writes a private profile at `~/.claude/builder-kit/profile.md`, and when that file exists, take every value below from it. Otherwise fill them in once, in your own copy:
 
 | Placeholder | Replace with |
 |---|---|
-| `[YOUR_USERS]` | Who actually uses the product, and how technical they are. Be specific — "e-commerce marketers, non-technical" beats "users". |
+| `[YOUR_USERS]` | Who actually uses the product, and how technical they are. Be specific — "restaurant managers, non-technical" beats "users". |
 | `[COMPARABLE_TOOLS]` | Two or three products your customers use daily. Section 2 grades against these. |
 | `[YOUR_REPOS]` | The repos a single ticket can span (e.g. API / web / workers). |
 | `[YOUR_TRACKER]` | Linear, Jira, GitHub Issues — wherever tickets and linked PRs live. |
@@ -161,7 +161,7 @@ Does this PR ship a measurable feature, and are the right events in place? "If i
   ```
   Body = the summary, the questions, and any finding pointing at a line the diff doesn't touch. Inline = everything else. `side: "RIGHT"` is the post-change line, and a single out-of-diff anchor rejects the entire call — check each target against `gh pr diff` first.
 - **The human names the sign-off, every time** — `COMMENT`, `REQUEST_CHANGES`, or `APPROVE`. Never infer it. Ask it alongside the draft: *"Post it? And comment, request changes, or approve?"* Recommend one and say why, using the rule below.
-- **Read your repo's rules once, then pick by "do I want them to merge this exact commit?" — not "is this bad enough to block."** Run `gh api repos/<org>/<repo>/rulesets` and `gh api repos/<org>/<repo>/branches/<default>/protection`. Two settings decide everything:
+- **Read your repo's rules once (the `day-one` profile records them), then pick by "do I want them to merge this exact commit?" — not "is this bad enough to block."** Run `gh api repos/<org>/<repo>/rulesets` and `gh api repos/<org>/<repo>/branches/<default>/protection`. Two settings decide everything:
   - `required_approving_review_count ≥ 1` (especially with `require_last_push_approval`) means the author can't merge without you. `COMMENT` is then **not** neutral — it's a block that doesn't say what would clear it.
   - `dismiss_stale_reviews_on_push: true` means an `APPROVE` is wiped by the next push, while a `REQUEST_CHANGES` persists until you clear it. The states are asymmetric.
   - **Together: approving before the author's last expected push is a wasted approval.** If you want a change small enough that they'll just make it, asking costs no extra round trip — the push was going to send you back anyway — and it guarantees the change lands. Ask.

@@ -1,12 +1,18 @@
-# Case Study: Mark Task Complete
+# Case study: Mark Task Complete
 
-A single small feature, walked through the whole builder-kit pipeline — the exact same feature seeded in [`../demo/`](../demo/). Nothing here is a hypothetical dressed up as an example: the PRD, the Pre-Code Gate pass, and the PR review below are run against the real diff you can clone and inspect yourself in `demo/`.
+One small feature, four skills, real output.
 
-The honest part: in this case study, Pre-Code Gate got skipped under deadline pressure — which is exactly how the bug sitting in [`../demo/after/server.js`](../demo/after/server.js) actually made it out the door. Read these in order:
+The feature is made up: a "mark task complete" endpoint for a toy task API, with three gaps planted in it. It's the same branch [`../demo/`](../demo/) builds. The PRD is made up too. **Everything else in this folder is real.** Each run below is the unedited output of a skill from this repo, with the exact prompt that produced it and the conditions it ran under.
 
-1. [`01-prd.md`](01-prd.md) — the approved PRD, which *names the exact risk* that ends up shipping anyway
-2. [`02-pre-code-gate.md`](02-pre-code-gate.md) — what the gate would have caught, had it been run
-3. [`03-pr-review.md`](03-pr-review.md) — the product-lens review + decision ledger, run against the real diff
-4. [`04-retro.md`](04-retro.md) — what actually happened, and why having the gates in a repo isn't the same as using them
+An earlier version of this folder described what the skills "would have" caught. This version replaces that with what they did catch, and what they didn't.
 
-This is what "documented, not just imagined" looks like for this toolkit — including the part where the process didn't get followed.
+Read in this order:
+
+1. [`01-prd.md`](01-prd.md): the PRD. It names the three requirements the code goes on to miss.
+2. [`02-pre-code-gate.md`](02-pre-code-gate.md): the gate, run on a one-line plan before any code existed.
+3. [`03-pr-review.md`](03-pr-review.md): the product-lens review of the finished diff.
+4. [`04-decision-ledger.md`](04-decision-ledger.md): the decision ledger on the same diff.
+5. [`05-feature-audit.md`](05-feature-audit.md): the production-readiness and red-team audits, which boot the app and attack it.
+6. [`06-scorecard.md`](06-scorecard.md): what each one caught and missed, and what I take from it.
+
+If you only read one, read the scorecard. The short version: the skills that were given the PRD treated the worst gap as a blocker, the ones that weren't missed it or shrugged at it, and the red team found a crash nobody planted.
