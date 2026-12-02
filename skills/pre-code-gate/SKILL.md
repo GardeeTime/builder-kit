@@ -1,9 +1,11 @@
 ---
 name: pre-code-gate
-description: "**Pre-Code Gate**: The concrete mechanism behind 'interrogate the codebase before you touch it' and 'read the plan critically' — runs a fixed interrogation checklist against the real codebase before any implementation plan gets written, scores the resulting plan against a checkable rubric (scope creep, assumption audit, reversibility, blast-radius disclosure, effort mismatch), then forces every plan step to be tagged VERIFIED or ASSUMED and spawns an independent adversarial subagent — given only the tagged plan, no chat history — to attack the single weakest ASSUMED step before a human signs off. Trigger on: 'before we start building', 'interrogate the codebase first', 'critique this plan', 'is this plan solid', 'sanity check this implementation plan', 'poke holes in this plan', 'run the pre-code gate', 'am I about to over-scope this'."
+description: "Before an implementation plan is approved: interrogate the real codebase with a fixed checklist, score the plan against a rubric (scope creep, assumptions, reversibility, blast radius, effort), tag every step VERIFIED or ASSUMED, and have an independent agent attack the weakest assumed step. Use when asked to 'critique this plan', 'poke holes in this plan', or 'interrogate the codebase first'."
 ---
 
 # Pre-Code Gate
+
+> **Status: in use, not yet measured.** This is part of how I plan work today, but I have not put it through the measurement that cut my review skill by 70% ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). Expect it to get shorter.
 
 Builder-kit's workflow calls out two steps that, until now, were just prose:
 

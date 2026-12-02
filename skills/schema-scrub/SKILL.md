@@ -1,6 +1,6 @@
 ---
 name: schema-scrub
-description: Clean db/schema.rb before pushing a Rails migration PR so it only contains changes from the current branch — not leaks from other local branches whose migrations have been applied to the dev database.
+description: "Clean db/schema.rb before pushing a Rails migration so it contains only this branch's changes, not leaks from other local branches whose migrations ran against the same dev database. Use before committing or pushing a branch that touches db/migrate or db/schema.rb."
 ---
 
 # Schema Scrub

@@ -1,9 +1,11 @@
 ---
 name: blast-radius-gate
-description: "Blast Radius Gate: a pre-build checkpoint that runs after a PRD is approved and before an implementation plan is written, closing the gap that feature flags don't cover — lateral risk, i.e. what else silently breaks because it shares a model, table, component, or background job with the code about to be touched. Produces a concrete dependency map of everything that touches the same shared surface, uses that map to assign the change a risk tier (Tier 1 isolated, Tier 2 scoped/reversible, Tier 3 auth/billing/migration/cross-tenant/no-undo), and for Tier 3 requires a named engineer to pair BEFORE implementation starts rather than reviewing the diff after the fact. Run it on every feature that touches shared state, not just the ones that look risky — the whole point is that a non-engineer reading a diff alone can't see what else depends on it. Trigger on: 'run the blast radius gate', 'what else does this touch', 'check blast radius', 'dependency check before I build this', 'what shares this model', 'is this safe to build', 'lateral risk check', 'does this need a pairing session'."
+description: "Map what else shares the code a change is about to touch (models, tables, components, background jobs), assign a risk tier, and require a named engineer to pair before building anything that touches auth, billing, migrations, cross-tenant data, or has no undo. Use after a PRD is approved and before an implementation plan is written, or when asked 'what else does this touch', 'check blast radius', or 'is this safe to build'."
 ---
 
 # Blast Radius Gate
+
+> **Status: in use, not yet measured.** This is part of how I plan work today, but I have not put it through the measurement that cut my review skill by 70% ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). Expect it to get shorter.
 
 Maps everything that shares state with a proposed change, tiers the change by lateral risk, and — for the highest tier — requires a named engineer to confirm the approach before code gets written, not after.
 

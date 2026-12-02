@@ -1,6 +1,6 @@
 # PR Review — Mark Task Complete
 
-Applying [`product-lens-pr-review.md`](../skills/product-lens-pr-review.md) and [`decision-mining-ledger.md`](../skills/decision-mining-ledger.md) to the actual diff in [`../demo/after/server.js`](../demo/after/server.js) — the same diff `demo/setup.sh` checks out as `feature/complete-task`.
+Applying [`product-lens-pr-review`](../skills/product-lens-pr-review/SKILL.md) and [`decision-mining-ledger`](../skills/decision-mining-ledger/SKILL.md) to the actual diff in [`../demo/after/server.js`](../demo/after/server.js) — the same diff `demo/setup.sh` checks out as `feature/complete-task`.
 
 Twelve lines, and **no frontend files at all**. That makes it a useful demonstration of the two rules that trip people up: Section 1 still applies to a backend-only diff, and Section 2 is the one allowed to come up empty.
 

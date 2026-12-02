@@ -1,9 +1,11 @@
 ---
 name: spec-locked-tests
-description: "**Spec-Locked Tests**: Converts an approved PRD requirements checklist into one concrete, failing test case per requirement — written and committed before a single line of implementation exists — then locks those tests so the only legal way to make them pass is fixing the code, never editing, loosening, or deleting the test. Built for the common failure mode where the same AI (or engineer) writes the code and then writes its own tests afterward, which structurally produces tests that confirm whatever the implementation already does, bugs included — a green suite that's really self-graded homework rather than proof anything works. Use this the moment a PRD's Slice 1 (MVP) Requirements checklist gets approved and before implementation starts, and again any time new requirement bullets get approved mid-project. Trigger on: 'lock the tests to the spec', 'write tests before we build this', 'spec-lock these requirements', 'generate tests from the PRD requirements', 'red tests before implementation starts', 'don't let the tests get rewritten to match the code', 'requirements are approved, write the test cases', 'test-first against the PRD'."
+description: "Turn an approved PRD's requirements checklist into one failing test per requirement, committed before any implementation exists, then lock those tests so the only way to make them pass is to fix the code. Use when requirements are approved and before building starts."
 ---
 
 # Spec-Locked Tests
+
+> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me.
 
 Turns an approved requirements checklist into tests that exist to catch the implementation, not to describe it. Every requirement bullet gets exactly one concrete test case — specific input, specific expected output, and a one-line note on what user-facing failure it's guarding against — written and committed while the implementation is still a stub, so it fails red for the right reason before it has any chance to fail green for the wrong one.
 

@@ -1,9 +1,11 @@
 ---
 name: pre-merge-handoff-gate
-description: "**Pre-Merge Handoff Gate**: Runs a read-only conformance check right before merge that verifies the process a repo's tracker claims happened actually happened — a PRD linked from the task tracker, a real 'Plan approved by [name] on [date]' line, a Results section that's actually filled in (not left as a bracket placeholder), and the product-lens PR review template actually used on the PR — then, separately, walks the PM and the receiving engineer through negotiating and co-signing a short ownership contract covering what was built, what corners were knowingly cut and why, who owns what happens next, and a first-response runbook. The conformance check is a mirror, not a blocker: it reports pass/fail per item without judgment. The ownership contract is the opposite: it is the one thing this skill actually gates on, because it can't be written by one person alone. Trigger on: 'is this ready to merge', 'pre-merge check', 'merge gate', 'ready to hand off', 'draft the ownership contract', 'what am I on the hook for', 'who owns this if it breaks', 'the engineer is picking this up', 'can I merge this yet', 'handoff gate'."
+description: "Right before merge: check that the process the tracker claims happened actually happened (PRD linked, plan approved by a named person, results filled in, review done), then draft an ownership contract for the product owner and the receiving engineer to negotiate and co-sign. Use when asked 'is this ready to merge', 'who owns this if it breaks', or 'draft the ownership contract'."
 ---
 
 # Pre-Merge Handoff Gate
+
+> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me. It also reads a `todo.md`-style tracker, which I have since stopped keeping (see [`task-tracking/`](../../task-tracking/)).
 
 Two independent checks that run at the merge boundary, for PM-built features about to become someone else's problem.
 

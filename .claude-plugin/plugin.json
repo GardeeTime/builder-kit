@@ -1,0 +1,7 @@
+{
+  "name": "builder-kit",
+  "description": "A working PM's toolkit for shipping real product with AI: product-lens PR review, a review queue, pre-build gates, and a feature-branch audit suite.",
+  "author": { "name": "Adam Gardner" },
+  "homepage": "https://github.com/GardeeTime/builder-kit",
+  "license": "MIT"
+}

@@ -2,7 +2,7 @@
 
 The PRD ([`01-prd.md`](01-prd.md)) named the ownership question as an open risk. The Pre-Code Gate pass ([`02-pre-code-gate.md`](02-pre-code-gate.md)) would have caught it before a single line of code was written. Neither stopped the bug from shipping — the feature went out Friday afternoon, Pre-Code Gate got skipped because "it's just flipping a boolean," and the PR review ([`03-pr-review.md`](03-pr-review.md)) above is being run for this case study, not before the original merge.
 
-This is exactly the gap [`pre-merge-handoff-gate.md`](../skills/pre-merge-handoff-gate.md)'s Corners Cut table exists to catch — not "the code has a bug," but "a documented safety step got skipped under deadline pressure, and normally nobody would have written that down anywhere." Here it is, written down instead of quietly forgotten:
+This is exactly the gap [`pre-merge-handoff-gate`](../skills/pre-merge-handoff-gate/SKILL.md)'s Corners Cut table exists to catch — not "the code has a bug," but "a documented safety step got skipped under deadline pressure, and normally nobody would have written that down anywhere." Here it is, written down instead of quietly forgotten:
 
 | Corner Cut | Why | Risk if it bites |
 |------------|-----|-------------------|

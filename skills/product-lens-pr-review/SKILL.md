@@ -1,6 +1,6 @@
 ---
 name: product-lens-pr-review
-description: "**Product-Lens PR Review**: A PR review process for reviewing someone else's PR from a product owner's seat — product experience first, then design consistency, then AI-attributed technical findings, then analytics coverage. Every technical claim is verified against the code before it's drafted, findings post as inline comments on the lines they're about rather than one wall of text at the bottom, and the human names the sign-off. MANDATORY TRIGGERS: PR review, do a PR review, review this PR, review the PR, product review, review this pull request, PR feedback, review the PRs on this ticket, take a look at this PR, is this PR good, can I approve this PR. Also trigger whenever the user references reviewing a pull request, a ticket's linked PRs, or asks for feedback on code someone else wrote. Trigger automatically on a pasted GitHub PR URL, or a ticket ID together with any review-shaped verb. DO NOT use feature-audit or a generic code-review command for these — feature-audit audits a branch the user built themselves, and a generic review discards the product lens, the analytics check, and the approval gates. Starts immediately on trigger; does not ask whether to begin."
+description: "Review someone else's pull request from a product owner's seat: what the user experiences first, then design, then AI-attributed code findings, then analytics coverage. Every technical claim is checked against the code, findings are drafted as inline comments, and the human names the sign-off before anything posts. Use for any request to review a PR or a ticket's linked PRs. Not for auditing a branch you built yourself; use feature-audit for that."
 ---
 
 # Product-Lens PR Review
@@ -29,7 +29,7 @@ Everything else works as written.
 
 ## Why this is short
 
-An earlier version of this file was five times longer. It ran a code-reviewer subagent as a finding engine, filtered its output by a self-reported confidence score, dispatched one verifier per surviving finding, made every merge-blocker survive two more agents trying to refute it, and capped the result at five findings inside a 2,500-character budget.
+An earlier version of this file was more than three times longer. It ran a code-reviewer subagent as a finding engine, filtered its output by a self-reported confidence score, dispatched one verifier per surviving finding, made every merge-blocker survive two more agents trying to refute it, and capped the result at five findings inside a 2,500-character budget.
 
 Then I measured it against the reviews I'd written before any of that existed.
 

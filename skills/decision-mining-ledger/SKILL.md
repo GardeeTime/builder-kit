@@ -1,15 +1,17 @@
 ---
 name: decision-mining-ledger
-description: "**Decision Mining Ledger**: Runs a read-only subagent pass over a diff whose sole job is to mine implementation logic for implicit product decisions — every default value chosen, every silently-handled edge case, every place the code picked one reasonable behavior among several — the kind of judgment call a non-technical PM would otherwise merge without ever seeing. Translates each one into a plain-English question the PM must explicitly approve or reject, and outputs a decision ledger that has to be filled in before merge. Companion to product-lens-pr-review.md's Section 3, not a replacement for it — bugs, style, and technical quality still go through that template; this only surfaces decisions. Trigger on: 'mine this diff for decisions', 'what decisions is this code making', 'build a decision ledger', 'what am I actually approving in this PR', 'surface the hidden product decisions', 'what defaults did this code pick', 'find the implicit decisions in this diff', 'decision audit before merge'."
+description: "Read a diff for the product decisions buried in implementation logic (defaults chosen, edge cases handled silently, one reasonable behavior picked over another) and turn each into a plain-English question the product owner approves or rejects before merge. Companion to product-lens-pr-review, not a replacement. Use when asked 'what decisions is this code making' or 'what am I actually approving in this PR'."
 ---
 
 # Decision Mining Ledger
+
+> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me.
 
 Runs a read-only pass over a diff to find the implicit **product** decisions buried in the implementation — the default chosen when a value is missing, the edge case that got silently resolved one way instead of another, the input that got quietly dropped instead of rejected. Converts each one into a plain-English question with an explicit approve/reject choice, and outputs a ledger the PM fills in before the PR merges.
 
 ## Why this exists
 
-`skills/product-lens-pr-review.md` already has a section for AI-assisted technical findings — Section 3, Code & Technical Observations. That section catches bugs, missing error handling, performance issues. What it does not do, and was never designed to do, is notice the decisions that aren't bugs at all: code that runs fine, does something reasonable, and quietly made a product call along the way.
+`product-lens-pr-review` already has a section for AI-assisted technical findings — Section 3, Code & Technical Observations. That section catches bugs, missing error handling, performance issues. What it does not do, and was never designed to do, is notice the decisions that aren't bugs at all: code that runs fine, does something reasonable, and quietly made a product call along the way.
 
 `if (!customer.email) return;` is not a bug. It compiles, it doesn't crash, tests probably pass. It is also a product decision — "customers without an email are silently excluded from this flow" — and nobody asked the PM if that's what should happen. A non-technical reviewer scanning the diff has no way to even notice that line made a choice, let alone weigh in on it. Multiply that by every default value, fallback, and silently-handled edge case in a typical PR, and a lot of product surface area ships without anyone who owns the product actually seeing it.
 
@@ -33,7 +35,7 @@ Mine for these patterns. Each one is a case where the code chose behavior "B" wh
 | **Flag-gated behavior that no-ops for the ungated path** | `if (!flags.newFlow) return legacyResult` — what happens to the group left on the old path? |
 
 **Do NOT report as a decision:**
-- Anything that will throw, crash, or produce an obviously wrong result — that's a bug, it belongs in `product-lens-pr-review.md` Section 3.
+- Anything that will throw, crash, or produce an obviously wrong result — that's a bug, it belongs in `product-lens-pr-review` Section 3.
 - Missing input validation that's a security or data-integrity gap (SQL injection, missing auth check) — Section 3.
 - Code style, naming, formatting, dead code, unused imports — not this skill's job, not Section 3's either (linters handle it).
 - Performance concerns (N+1 queries, re-renders) — Section 3.

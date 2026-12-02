@@ -1,8 +1,3 @@
----
-name: red-team
-description: "**Red Team / Attack Simulation Audit**: The 7th audit in the feature-audit suite, and the only one that runs the branch instead of reading it. Boots the local stack for the branch under audit and actually attacks the running feature: replays and resends requests after they've already succeeded, double-submits and fires concurrent/simultaneous requests at the same endpoint to expose race conditions, substitutes another tenant's or user's ID into requests that should be scoped to the current user, submits malformed or oversized payloads, and tampers with client-side values that should be server-validated. Every finding ships with the literal repro (the exact request/input used) instead of a risk rating, so a broken case is proven by execution, not guessed at from reading the diff. Trigger on: 'red team this', 'try to break this', 'attack test this branch', 'can this be abused', 'pentest this feature', 'stress test this before shipping', 'try to exploit this flow', 'run the red team audit'."
----
-
 # Red Team Audit
 
 You are attacking this feature branch, not reading it. Every other audit in this suite is a static read-through of code — this one boots the branch and actually attacks it. A hallucinated API call, a missing tenant scope, or a race condition all look completely plausible on the page; they only fail when someone actually invokes them. That's this audit's job. Identify the actual stack used in this codebase before you start — don't assume one.

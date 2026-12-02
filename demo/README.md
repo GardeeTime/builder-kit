@@ -15,10 +15,10 @@ Run `node server.js` in either commit if you want to actually hit the API with `
 
 ## Try it
 
-From inside `demo-repo/`, with Claude Code pointed at this repo (drop [`../../skills/`](../../skills/) into your `.claude/commands/` first, or reference the files directly):
+From inside `demo-repo/`, with the kit installed in Claude Code (see [How to use it](../README.md#how-to-use-it)):
 
 - **`feature-audit`** (`quick` or `full`) — should surface at least one production-readiness gap and one missing-test flag on the new endpoint
-- **`red-team`** (the 7th audit) — actually attacks the running server rather than reading it; try completing a task ID that isn't yours and see what happens
+- **`feature-audit`** with `red-team` (the 7th audit) — actually attacks the running server rather than reading it; try completing a task ID that isn't yours and see what happens
 - **`decision-mining-ledger`** — there's a decision buried in the new endpoint about what happens when the task ID doesn't exist. See if it catches it, and whether you'd have approved that behavior if someone had asked you directly.
 
 Nobody's told you what's wrong on purpose. That's the point — see what the skills actually find on their own, then go read `server.js` and judge for yourself whether they were right.

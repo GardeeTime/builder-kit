@@ -1,0 +1,12 @@
+{
+  "name": "gardeetime",
+  "description": "Builder Kit: a working PM's toolkit for shipping real product with AI.",
+  "owner": { "name": "Adam Gardner" },
+  "plugins": [
+    {
+      "name": "builder-kit",
+      "source": "./",
+      "description": "A working PM's toolkit for shipping real product with AI: product-lens PR review, a review queue, pre-build gates, and a feature-branch audit suite."
+    }
+  ]
+}

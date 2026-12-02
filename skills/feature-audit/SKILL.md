@@ -1,6 +1,6 @@
 ---
 name: feature-audit
-description: "**Feature Branch Audit Suite**: Deploys specialized audit agents against the current feature branch to evaluate production readiness, UX quality, user flow completeness, copy/content quality, integration contract integrity, and observability. MANDATORY TRIGGERS: audit, production readiness, handoff, ready for handoff, QA, quality check, is this ready, evaluate this branch, vet this code, check this branch. This skill audits a branch the user built themselves — it is NOT for reviewing a pull request. Any request to review a PR, a pull request, or a ticket's linked PRs belongs to `product-lens-pr-review`, not here. Also trigger when the user says things like 'run the audits', 'deploy the agents', 'is this shippable', 'prep this for handoff', 'check if this is production ready', 'review my POC', 'evaluate this feature', or references preparing a feature branch for engineering handoff. Trigger whenever the user mentions wanting a CTO review, architect review, designer review, or QA review of a branch they've been working on."
+description: "Audit a feature branch you built yourself before handing it to engineering: up to seven independent audits (production readiness, UX and design, user flow, copy, integration contracts, observability, and a red-team pass that attacks the running app), consolidated into one numbered issue list you approve fixes from. Use when asked 'is this ready', 'audit this branch', 'prep this for handoff', or 'red team this'. Not for reviewing someone else's pull request; use product-lens-pr-review for that."
 ---
 
 # Feature Branch Audit Suite
@@ -9,7 +9,7 @@ Deploy one or more specialized audit agents against the current feature branch. 
 
 ## How It Works
 
-Each audit is a self-contained prompt in `~/.claude/commands/prompts/`. They all follow the same two-phase pattern:
+Each audit is a self-contained prompt in this skill's `prompts/` folder. They all follow the same two-phase pattern:
 - **Phase 1: AUDIT** — read-only review, produces a numbered issue table
 - **Phase 2: FIX** — works through approved issues, one commit per fix
 
@@ -53,19 +53,19 @@ If the user just says "audit this" or "is this ready," default to **full**.
 
 ## Step 2: Run the Audits
 
-Read each selected prompt file from `~/.claude/commands/prompts/`:
+Read each selected prompt file from `${CLAUDE_SKILL_DIR}/prompts/`:
 
 | Audit | Prompt File | What It Covers |
 |-------|-------------|----------------|
-| Production Readiness | `~/.claude/commands/prompts/production-readiness.md` | Code quality, DB, security, errors, performance, tests, types, deployment |
-| UX & Design | `~/.claude/commands/prompts/ux-design.md` | Visual consistency, interaction states, loading/empty/error states, responsive, accessibility |
-| User Flow Completeness | `~/.claude/commands/prompts/user-flow.md` | Happy path, back/navigation, empty states, permissions, interruption recovery, boundaries |
-| Copy & Content | `~/.claude/commands/prompts/copy-content.md` | Terminology, button labels, error messages, help text, empty states, grammar |
-| Integration Contracts | `~/.claude/commands/prompts/integration-contracts.md` | Frontend↔backend, backend↔third-party, webhooks, timeouts, data mapping, type safety |
-| Observability | `~/.claude/commands/prompts/observability.md` | Logging, error tracking, traceability, metrics, alerting, background job visibility |
-| Red Team | `~/.claude/commands/prompts/red-team.md` | Actually attacks the running app instead of reading it — replay, double-submit, concurrent races, tenant/ID substitution, malformed payloads, client-side tampering |
+| Production Readiness | `${CLAUDE_SKILL_DIR}/prompts/production-readiness.md` | Code quality, DB, security, errors, performance, tests, types, deployment |
+| UX & Design | `${CLAUDE_SKILL_DIR}/prompts/ux-design.md` | Visual consistency, interaction states, loading/empty/error states, responsive, accessibility |
+| User Flow Completeness | `${CLAUDE_SKILL_DIR}/prompts/user-flow.md` | Happy path, back/navigation, empty states, permissions, interruption recovery, boundaries |
+| Copy & Content | `${CLAUDE_SKILL_DIR}/prompts/copy-content.md` | Terminology, button labels, error messages, help text, empty states, grammar |
+| Integration Contracts | `${CLAUDE_SKILL_DIR}/prompts/integration-contracts.md` | Frontend↔backend, backend↔third-party, webhooks, timeouts, data mapping, type safety |
+| Observability | `${CLAUDE_SKILL_DIR}/prompts/observability.md` | Logging, error tracking, traceability, metrics, alerting, background job visibility |
+| Red Team | `${CLAUDE_SKILL_DIR}/prompts/red-team.md` | Actually attacks the running app instead of reading it — replay, double-submit, concurrent races, tenant/ID substitution, malformed payloads, client-side tampering |
 
-**Phase 1 audits are read-only (except Red Team — see its own file), independent, and run in a fresh context — never in the main conversation that built the feature.** Spawn one agent per selected audit via the Agent tool, and hand each one ONLY its own prompt file plus `git diff main..HEAD` / codebase read access — not the PRD, not `todo.md`, not the conversation that built the feature. An auditor that inherits the same chat history that produced the code inherits the same blind spots a fresh reader wouldn't have. Frame the mandate adversarially in the spawn prompt — the agent's job is to find the reason this should NOT ship, not to confirm it's fine. This matters for two reasons: it's the only way to run audits in parallel (performance), and it's the only way to keep an audit honest instead of quietly agreeing with the plan that produced the code (rigor).
+**Phase 1 audits are read-only (except Red Team — see its own file), independent, and run in a fresh context — never in the main conversation that built the feature.** Spawn one agent per selected audit via the Agent tool, and hand each one ONLY its own prompt file plus `git diff main..HEAD` / codebase read access — not the PRD, not your task notes, not the conversation that built the feature. An auditor that inherits the same chat history that produced the code inherits the same blind spots a fresh reader wouldn't have. Frame the mandate adversarially in the spawn prompt — the agent's job is to find the reason this should NOT ship, not to confirm it's fine. This matters for two reasons: it's the only way to run audits in parallel (performance), and it's the only way to keep an audit honest instead of quietly agreeing with the plan that produced the code (rigor).
 
 When consolidating results in Step 3, present findings in this logical order:
 1. Production readiness (structural foundation)
@@ -126,7 +126,7 @@ Once the user approves, work through fixes following the Phase 2 instructions in
 
 These apply across ALL audits:
 
-- **Phase 1 is READ ONLY, with one named exception.** Do not modify any files during the audit phase — except Red Team's Phase 1, which requires actually booting and executing the app to attack it. "Read only" there means no editing application source files, not no execution; see `skills/prompts/red-team.md` for the exact boundary.
+- **Phase 1 is READ ONLY, with one named exception.** Do not modify any files during the audit phase — except Red Team's Phase 1, which requires actually booting and executing the app to attack it. "Read only" there means no editing application source files, not no execution; see `prompts/red-team.md` for the exact boundary.
 - **Do not amend, squash, or rebase existing commits.** All fix commits go on top.
 - **Never combine multiple fixes in one commit.**
 - **Don't refactor working code for style.** Focus on correctness, safety, and maintainability.

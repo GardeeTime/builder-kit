@@ -1,3 +1,5 @@
+> **Archive.** This is the kit's own tracker from July 2026, kept as a record. I no longer track work this way; see [`../task-tracking/`](../task-tracking/) and [`../memory/`](../memory/).
+
 # Done: BK-2 — Gates expansion
 
 **Approved by Adam on 2026-07-22** → sourced from a 5-independent-lens brainstorm (skeptical engineer / career-driven PM / GitHub discovery-and-virality / completeness critic / anti-genericism), synthesized and ranked by conviction.
@@ -24,8 +26,8 @@ Key decisions: build all 8 ranked ideas, in ranked order, in one push; Pre-Code 
 
 ## M4 — Wrap
 - [x] Update README's "What's inside" table + workflow narrative for the expanded skill set — DONE 2026-07-22
-- [ ] Grep every new/changed file for leaked company-specific references
-- [ ] Commit + push
+- [x] Grep every new/changed file for leaked company-specific references — re-run across the whole repo 2026-12-02, clean
+- [x] Commit + push — pushed 2026-07-22; these two boxes were left unticked at the time
 
 ## Results
 All 8 ranked ideas shipped. `feature-audit` is now 7 audits with a fresh-context/adversarial-framing rule added to Phase 1. `case-study/` and `demo/` are linked to each other rather than being independent examples — the case study's PRD names the exact risk that ships anyway in the demo's seeded bug, and the retro is honest that having a gate in the repo isn't the same as running it.

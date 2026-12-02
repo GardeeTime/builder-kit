@@ -1,6 +1,6 @@
 # Pre-Code Gate — Mark Task Complete
 
-*This is what running [`pre-code-gate`](../skills/pre-code-gate.md) against this feature's implementation plan would have produced, before any code was written. See [`04-retro.md`](04-retro.md) for why this didn't actually happen before the feature shipped.*
+*This is what running [`pre-code-gate`](../skills/pre-code-gate/SKILL.md) against this feature's implementation plan would have produced, before any code was written. See [`04-retro.md`](04-retro.md) for why this didn't actually happen before the feature shipped.*
 
 ## Phase 1: Codebase Interrogation (condensed)
 
