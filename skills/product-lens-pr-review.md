@@ -90,7 +90,7 @@ If there is genuinely no path to a customer, say so *and say why* — "this endp
 
 ## 3. Code & Technical Observations (AI-Assisted)
 
-**Important:** Frame as the AI's findings, NOT the reviewer's. Use "Claude flagged..." or "Claude's analysis suggests..." so the engineer can weigh a model's diff read differently from a product owner's judgment.
+**Important:** Frame as the AI's findings, NOT the reviewer's. Use "Claude flagged..." or "Claude's analysis suggests..." — naming whichever tool actually helped — so the engineer can weigh a model's diff read differently from a product owner's judgment.
 
 **Check for:**
 - Bugs or logic errors that would affect users
@@ -106,7 +106,10 @@ If there is genuinely no path to a customer, say so *and say why* — "this endp
 - Rewrite implementations (suggest outcomes instead)
 - Bury UX issues under code observations — always prioritize by user experience impact
 
-**Before labeling anything a merge-blocker, check that the file is actually in this PR's diff.** A real hazard in code the PR doesn't touch is a ticket, not a merge gate. This is the most common way a review overreaches: the finding is true, the attribution isn't.
+**Before labeling anything a merge-blocker, ask whether this PR *created the exposure* — not just whether it touched the line.** The finding being true isn't enough; the attribution has to be too, and that's the most common way a review overreaches.
+
+- A hazard in code the PR doesn't touch, with no causal link to it, is a ticket. (Real example: a deploy-workflow race labeled "fix before ship" when the exposure long predated the PR — the author was right to push back.)
+- A pre-existing line the PR makes newly reachable, or newly *concurrent*, is this PR's problem even though the diff doesn't show it. Say that explicitly so it doesn't read as archaeology — and put it in the body, since GitHub can't anchor a comment to a line the diff doesn't touch.
 
 ---
 
@@ -141,6 +144,7 @@ Does this PR ship a measurable feature, and are the right events in place? "If i
 - Tone: direct, no hedging or fluff. Lead with what matters most for the user.
 - Use `gh pr diff N --repo <org>/<repo>` to fetch diffs.
 - **Verify every technical claim against the code before it goes in the draft.** Open the file at the PR's head commit and read the cited lines plus whatever they call. If a claim can't be settled by reading the code, it's a question, not a finding — say what you'd need to check. This is the one piece of machinery worth keeping: an unverified finding costs the author more to disprove than it cost to generate.
+- **The PR description is under review, not evidence.** When a finding rests on something only the author asserts — a measured runtime, a production row count, an upstream schedule — say so ("taking your timings as given") instead of restating it in your own voice alongside things you actually checked. Read the description for internal contradictions too: if it justifies a decision one way in one paragraph and a different way further down, that tension is a better question than anything the diff will hand you. And if you're going to argue against a choice the author already explained, name their reason and say why it loses.
 - **Put findings on the lines they're about.** `gh pr comment` dumps everything at the bottom — the wrong container for a finding that knows its `file:line`. Use the reviews endpoint so the body and the inline comments go up in one call:
   ```bash
   gh api --method POST repos/<org>/<repo>/pulls/N/reviews --input review.json
@@ -156,6 +160,15 @@ Does this PR ship a measurable feature, and are the right events in place? "If i
   }
   ```
   Body = the summary, the questions, and any finding pointing at a line the diff doesn't touch. Inline = everything else. `side: "RIGHT"` is the post-change line, and a single out-of-diff anchor rejects the entire call — check each target against `gh pr diff` first.
-- **The human names the sign-off, every time** — `COMMENT`, `REQUEST_CHANGES`, or `APPROVE`. Never infer it: approving signs off on someone else's work, and requesting changes formally blocks the PR until it's dismissed. Ask it alongside the draft — *"Post it? And comment, request changes, or approve?"* Default to `COMMENT`; a review whose findings all landed inline doesn't need a blocking state to be read.
+- **The human names the sign-off, every time** — `COMMENT`, `REQUEST_CHANGES`, or `APPROVE`. Never infer it. Ask it alongside the draft: *"Post it? And comment, request changes, or approve?"* Recommend one and say why, using the rule below.
+- **Read your repo's rules once, then pick by "do I want them to merge this exact commit?" — not "is this bad enough to block."** Run `gh api repos/<org>/<repo>/rulesets` and `gh api repos/<org>/<repo>/branches/<default>/protection`. Two settings decide everything:
+  - `required_approving_review_count ≥ 1` (especially with `require_last_push_approval`) means the author can't merge without you. `COMMENT` is then **not** neutral — it's a block that doesn't say what would clear it.
+  - `dismiss_stale_reviews_on_push: true` means an `APPROVE` is wiped by the next push, while a `REQUEST_CHANGES` persists until you clear it. The states are asymmetric.
+  - **Together: approving before the author's last expected push is a wasted approval.** If you want a change small enough that they'll just make it, asking costs no extra round trip — the push was going to send you back anyway — and it guarantees the change lands. Ask.
+  - `APPROVE` when you'd be content for this exact commit to merge unattended. Conditions belonging to the deploy or a flag flip get written down as pre-rollout items, not encoded as a block. Merging is not deploying.
+  - `REQUEST_CHANGES` when a customer would get something wrong if this exact commit merged. Name the change in one line. That bar is deliberately high: thorough reviewers always find something in new code, and on a repo that dismisses approvals on push every extra ask is another full round trip. If the draft's asks are nitpicks, say so and cut them.
+  - `COMMENT` only when genuinely undecided — waiting on a click-through, a production number, an answer — and say what you're holding on.
+- **An approving review can't hold an ask.** Once it merges, every "worth doing" line becomes a wish with no mechanism. So cut hard: keep the one or two non-blocking items a customer would actually notice, as short questions, and delete the rest. Don't file a ticket per leftover item either — I tried that, and one PR produced nine tickets, which was more overwhelming than the review itself. Ask the human before filing anything, and file at most one consolidated ticket.
+- **`dismiss_stale_reviews_on_push` is also why re-review counts explode.** A seven-round PR is usually that setting, not reviewer diligence — confirm the delta is real before writing anything.
 - **Re-reviews:** find your prior reviews (`gh api repos/<org>/<repo>/pulls/N/reviews --jq '.[] | select(.user.login=="[YOUR_HANDLE]")'`), check whether those items actually closed — read the behavior, not the line that changed — review the commits that are new since that pass, and stop there. Re-auditing the whole PR re-raises settled items and makes the author a moving target. Reply to still-open items in their existing threads (`--field in_reply_to=<comment_id>`) rather than restating them in a fresh body.
-- When posting on behalf of a human, disclose the tooling: "I used Claude to help me review the code changes here."
+- When posting on behalf of a human, disclose the tooling, naming the tool or tools that were actually used: "I used Claude to help me review the code changes here."
