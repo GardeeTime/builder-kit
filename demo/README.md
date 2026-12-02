@@ -15,6 +15,8 @@ Run `node server.js` in either commit if you want to actually hit the API with `
 
 ## Try it
 
+(`feature-audit` and `decision-mining-ledger` are skills I've since retired. They still run, and the demo is a fair place to see why I did or whether I was wrong.)
+
 From inside `demo-repo/`, with the kit installed in Claude Code (see [How to use it](../README.md#how-to-use-it)):
 
 - **`feature-audit`** (`quick` or `full`) — should surface at least one production-readiness gap and one missing-test flag on the new endpoint

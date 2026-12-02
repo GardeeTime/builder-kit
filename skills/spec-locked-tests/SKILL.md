@@ -1,11 +1,11 @@
 ---
 name: spec-locked-tests
-description: "Turn an approved PRD's requirements checklist into one failing test per requirement, committed before any implementation exists, then lock those tests so the only way to make them pass is to fix the code. Use when requirements are approved and before building starts."
+description: "Retired: the author no longer uses this. Turn an approved PRD's requirements checklist into one failing test per requirement, committed before any implementation exists, then lock those tests so the only way to make them pass is to fix the code. Use when requirements are approved and before building starts."
 ---
 
 # Spec-Locked Tests
 
-> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me.
+> **Status: retired.** I no longer use this skill. It stays in the repo because retiring things is part of the story here, and because it may still fit how you work.
 
 Turns an approved requirements checklist into tests that exist to catch the implementation, not to describe it. Every requirement bullet gets exactly one concrete test case — specific input, specific expected output, and a one-line note on what user-facing failure it's guarding against — written and committed while the implementation is still a stub, so it fails red for the right reason before it has any chance to fail green for the wrong one.
 

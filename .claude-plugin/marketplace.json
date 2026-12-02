@@ -6,7 +6,7 @@
     {
       "name": "builder-kit",
       "source": "./",
-      "description": "A working PM's toolkit for shipping real product with AI: product-lens PR review, a review queue, pre-build gates, and a feature-branch audit suite."
+      "description": "A working PM's toolkit for shipping real product with AI: product-lens PR review, a review queue, pre-build gates, and a day-one setup for a new codebase."
     }
   ]
 }

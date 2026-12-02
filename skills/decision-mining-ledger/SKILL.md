@@ -1,11 +1,11 @@
 ---
 name: decision-mining-ledger
-description: "Read a diff for the product decisions buried in implementation logic (defaults chosen, edge cases handled silently, one reasonable behavior picked over another) and turn each into a plain-English question the product owner approves or rejects before merge. Companion to product-lens-pr-review, not a replacement. Use when asked 'what decisions is this code making' or 'what am I actually approving in this PR'."
+description: "Retired: the author no longer uses this. Read a diff for the product decisions buried in implementation logic (defaults chosen, edge cases handled silently, one reasonable behavior picked over another) and turn each into a plain-English question the product owner approves or rejects before merge. Companion to product-lens-pr-review, not a replacement. Use when asked 'what decisions is this code making' or 'what am I actually approving in this PR'."
 ---
 
 # Decision Mining Ledger
 
-> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me.
+> **Status: retired.** I no longer use this skill. It stays in the repo because retiring things is part of the story here, and because it may still fit how you work. When I ran it for the [case study](../../case-study/06-scorecard.md), it missed the most serious gap in the diff.
 
 Runs a read-only pass over a diff to find the implicit **product** decisions buried in the implementation — the default chosen when a value is missing, the edge case that got silently resolved one way instead of another, the input that got quietly dropped instead of rejected. Converts each one into a plain-English question with an explicit approve/reject choice, and outputs a ledger the PM fills in before the PR merges.
 

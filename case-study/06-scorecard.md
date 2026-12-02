@@ -23,7 +23,9 @@ Four skills were each run once, in a fresh session, on 2026-12-02. This is how t
 
 **The cheapest catch was the earliest.** The pre-code gate flagged ownership from a one-line plan, before there was any code to review.
 
-**The decision ledger's miss is the one I'd fix first.** Leaving an endpoint open to everyone is a product decision, and surfacing those is the skill's whole job. It is one of the three skills this repo marks as unproven, and this is the kind of evidence that label was waiting for.
+**The decision ledger missed the thing it exists to find.** Leaving an endpoint open to everyone is a product decision, and surfacing those is the skill's whole job. I had already stopped using it, and this run doesn't argue for bringing it back.
+
+**Two of these four are skills I've retired.** The decision ledger and the feature audit are both in the README's retired list. I ran them anyway, because a case study that only shows the tools I kept would be a sales pitch. The audit's red-team pass is the one retired piece that found something nothing else did.
 
 ## What this is not
 

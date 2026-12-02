@@ -1,11 +1,11 @@
 ---
 name: pre-merge-handoff-gate
-description: "Right before merge: check that the process the tracker claims happened actually happened (PRD linked, plan approved by a named person, results filled in, review done), then draft an ownership contract for the product owner and the receiving engineer to negotiate and co-sign. Use when asked 'is this ready to merge', 'who owns this if it breaks', or 'draft the ownership contract'."
+description: "Retired: the author no longer uses this. Right before merge: check that the process the tracker claims happened actually happened (PRD linked, plan approved by a named person, results filled in, review done), then draft an ownership contract for the product owner and the receiving engineer to negotiate and co-sign. Use when asked 'is this ready to merge', 'who owns this if it breaks', or 'draft the ownership contract'."
 ---
 
 # Pre-Merge Handoff Gate
 
-> **Status: unproven.** I wrote this on 2026-07-22, nine days before I measured my review skill against its own results and cut 70% of it ([the story](../product-lens-pr-review/SKILL.md#why-this-is-short)). This file has not been held to that test yet. Treat it as a draft: if it earns its length for you, or doesn't, open an issue and tell me. It also reads a `todo.md`-style tracker, which I have since stopped keeping (see [`task-tracking/`](../../task-tracking/)).
+> **Status: retired.** I no longer use this skill. It stays in the repo because retiring things is part of the story here, and because it may still fit how you work. It also reads a `todo.md`-style tracker, which I stopped keeping (see [`task-tracking/`](../../task-tracking/)).
 
 Two independent checks that run at the merge boundary, for PM-built features about to become someone else's problem.
 

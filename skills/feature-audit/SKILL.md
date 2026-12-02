@@ -1,9 +1,11 @@
 ---
 name: feature-audit
-description: "Audit a feature branch you built yourself before handing it to engineering: up to seven independent audits (production readiness, UX and design, user flow, copy, integration contracts, observability, and a red-team pass that attacks the running app), consolidated into one numbered issue list you approve fixes from. Use when asked 'is this ready', 'audit this branch', 'prep this for handoff', or 'red team this'. Not for reviewing someone else's pull request; use product-lens-pr-review for that."
+description: "Retired: the author no longer uses this. Audit a feature branch you built yourself before handing it to engineering: up to seven independent audits (production readiness, UX and design, user flow, copy, integration contracts, observability, and a red-team pass that attacks the running app), consolidated into one numbered issue list you approve fixes from. Use when asked 'is this ready', 'audit this branch', 'prep this for handoff', or 'red team this'. Not for reviewing someone else's pull request; use product-lens-pr-review for that."
 ---
 
 # Feature Branch Audit Suite
+
+> **Status: retired.** I no longer use this skill. It stays in the repo because retiring things is part of the story here, and because it may still fit how you work. I leaned on it early on, when a branch I'd built with AI needed seven separate passes before an engineer saw it. The models have improved enough since that I stopped reaching for it. The red-team audit is the part that still does something the others can't: it runs the app. In the [case study](../../case-study/06-scorecard.md) it found a crash nobody had planted.
 
 Deploy one or more specialized audit agents against the current feature branch. Built for POC-to-production handoffs where a non-technical builder needs an honest assessment before the engineering team takes over.
 
