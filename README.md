@@ -108,8 +108,6 @@ This kit is not my whole setup. A lot of my day runs on [**superpowers**](https:
 - **`systematic-debugging`**: finding the root cause instead of patching the symptom.
 - **`receiving-code-review`**: working through feedback on my own PRs without just agreeing with all of it.
 
-One caution from experience: a big skill library pulls you toward more process, because there is always a skill that could apply. That pull is part of how my review skill grew machinery it didn't need. Use the skills, and keep asking whether each one is earning its place.
-
 Also useful, all from the official Claude Code plugin marketplace (`claude-plugins-official`), which carries superpowers too:
 - **`frontend-design`**: guidance for building UI that doesn't look like a template default.
 - **`claude-md-management`**: audits and improves your `CLAUDE.md` files.
